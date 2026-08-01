@@ -17,7 +17,10 @@ class KwiksetHaloAccessory {
          * You should implement your own code to track the state of your accessory
          */
         this.lockStates = {
-            locked: this.platform.Characteristic.LockCurrentState.UNSECURED,
+            // null forces the first poll after each start to sync LockTargetState, even
+            // when the real state is UNSECURED, so a stale target from a request
+            // interrupted by a restart doesn't get stuck (e.g. "Locking..." in Home app).
+            locked: null,
             isLocking: this.platform.Characteristic.LockTargetState.UNSECURED,
         };
         // set accessory information
