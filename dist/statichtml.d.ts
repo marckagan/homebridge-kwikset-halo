@@ -1,0 +1,3 @@
+export declare const INDEXHTML = "<html>\n<body>\n  <h1>Enter Kwikset 2FA code</h1>\n  <p>You may have to wait a few minutes for the code to propagate to your phone.</p>\n  <form action=\"submitmfa\" method=\"POST\">\n    <input name=\"code\" type=\"text\" placeholder=\"2FA code\" />\n    <input type=\"submit\" value=\"Submit\" />\n  </form>\n</body>\n</html>";
+export declare const SUCCESSHTML = "<html>\n<body>\n  <h1>Successfully authenticated!</h1>\n  <p>You may close this page</p>\n</body>\n</html>";
+//# sourceMappingURL=statichtml.d.ts.map
