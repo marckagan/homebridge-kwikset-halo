@@ -1,12 +1,12 @@
 {
   "displayName": "Homebridge Kwikset Halo",
   "name": "homebridge-kwikset-halo",
-  "version": "0.3.2",
+  "version": "0.3.2-marckagan.1",
   "description": "A Homebridge plugin for Kwikset Halo locks",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/TreehouseFalcon/homebridge-kwikset-halo.git"
+    "url": "https://github.com/marckagan/homebridge-kwikset-halo.git"
   },
   "bugs": {
     "url": "https://github.com/TreehouseFalcon/homebridge-kwikset-halo/issues"
@@ -17,6 +17,7 @@
   },
   "main": "dist/index.js",
   "scripts": {
+    "prepare": "npm run build",
     "lint": "eslint src/**.ts --max-warnings=0",
     "watch": "npm run build && npm link && nodemon",
     "build": "rimraf ./dist && tsc",
