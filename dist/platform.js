@@ -61,6 +61,7 @@ class KwiksetHaloPlatform {
      * must not be registered again to prevent "duplicate UUID" errors.
      */
     async discoverDevices() {
+        var _a;
         this.log.debug('Discovering devices');
         await (0, kwikset_1.kwiksetLogin)(this.config, this.log, this.api);
         const homes = await (0, kwikset_1.apiRequest)(this.log, {
@@ -69,7 +70,12 @@ class KwiksetHaloPlatform {
         })
             .then((response) => response.json())
             .then((data) => data.data);
-        this.homeId = homes.find((home) => home.homename === this.config.homeName).homeid;
+        const home = homes === null || homes === void 0 ? void 0 : homes.find((home) => home.homename === this.config.homeName);
+        if (!home) {
+            const count = (_a = homes === null || homes === void 0 ? void 0 : homes.length) !== null && _a !== void 0 ? _a : 0;
+            throw new Error(`Could not find home "${this.config.homeName}" (API returned ${count} homes) — check config or login`);
+        }
+        this.homeId = home.homeid;
         const locks = await (0, kwikset_1.fetchDevices)(this.log, this.homeId);
         for (const lock of locks) {
             const uuid = this.api.hap.uuid.generate(lock.deviceid);
